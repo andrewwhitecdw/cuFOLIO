@@ -253,7 +253,11 @@ def efficient_frontier_table(
         benchmark_portfolios=False,
         print_portfolio_results=False,
     )
-    weights_table = pd.DataFrame(results_df["weights"].tolist(), index=results_df.index)
+    weights_table = pd.DataFrame(
+        results_df["weights"].tolist(),
+        index=results_df.index,
+        columns=returns_dict["tickers"],
+    )
     weights_table.insert(0, "risk_aversion", results_df["risk_aversion"])
     weights_table["cash"] = results_df["cash"].astype(float)
     return results_df, weights_table, fig, ax
