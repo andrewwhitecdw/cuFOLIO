@@ -191,7 +191,7 @@ def optimize_portfolio(
     solver_settings: dict | None = None,
 ) -> tuple[pd.Series, Portfolio, dict]:
     """Solve one Mean-CVaR allocation and return result row, portfolio, returns."""
-    solver_settings = solver_settings or require_cuopt_solver()
+    solver_settings = solver_settings if solver_settings is not None else require_cuopt_solver()
     returns_dict = prepare_returns(prices)
     params = cvar_params or fully_invested_params()
     optimizer = cvar_optimizer.CVaR(returns_dict, params)
